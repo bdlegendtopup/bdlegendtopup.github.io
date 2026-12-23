@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wallet - BD Legend TopUp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f0ff;color:#1e1b4b;padding-bottom:78px}
+header{background:#6d28d9;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:20px;font-weight:900}.logo span{color:#facc15}
+.login{background:#fff;color:#6d28d9;border:0;padding:8px 16px;border-radius:20px;font-weight:700}
+.balance{margin:16px;border-radius:16px;padding:24px;color:#fff;background:linear-gradient(120deg,#4c1d95,#9333ea);box-shadow:0 8px 20px #0003}
+.balance p{font-size:14px;opacity:.9}
+.balance h1{font-size:38px;margin-top:6px}
+.box{background:#fff;border-radius:14px;padding:16px;margin:0 16px 14px;box-shadow:0 4px 14px #0001}
+.box h3{margin-bottom:12px}
+input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:10px}
+.btn{width:100%;background:#e2136e;color:#fff;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900}
+.amounts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.amounts button{padding:12px;border:2px solid #e5e7eb;background:#fff;border-radius:10px;font-weight:800}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;box-shadow:0 -3px 12px #0002}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;color:#555;padding:9px 0 8px;font-size:12px;font-weight:700}
+.bottomnav a span{display:block;font-size:21px;margin-bottom:2px}
+.bottomnav a.active{color:#6d28d9}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BD <span>Legend</span> TopUp</div>
+<button class="login" id="loginBtn" onclick="location.href='index.html'">Login</button>
+</header>
+
+<div class="balance">
+<p>আমার Wallet Balance</p>
+<h1>৳<span id="bal">0</span></h1>
+</div>
+
+<div class="box">
+<h3>bKash দিয়ে টাকা যোগ করুন</h3>
+<div class="amounts">
+<button onclick="setAmt(50)">৳50</button>
+<button onclick="setAmt(100)">৳100</button>
+<button onclick="setAmt(200)">৳200</button>
+<button onclick="setAmt(500)">৳500</button>
+<button onclick="setAmt(1000)">৳1000</button>
+<button onclick="setAmt(2000)">৳2000</button>
+</div>
+<input id="amt" type="number" placeholder="কত টাকা যোগ করবেন">
+<input id="trx" placeholder="bKash Transaction ID (TrxID)">
+<button class="btn" onclick="addMoney()">টাকা যোগ করুন</button>
+</div>
+
+<nav class="bottomnav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="index.html"><span>🛒</span>My Order</a>
+<a href="wallet.html" class="active"><span>👛</span>Wallet</a>
+<a href="index.html"><span>👤</span>Profile</a>
+</nav>
+
+<script>
+let balance=Number(localStorage.getItem('balance')||0);
+bal.innerText=balance;
+if(localStorage.getItem('user'))loginBtn.innerText=localStorage.getItem('user');
+function setAmt(a){amt.value=a}
+function addMoney(){
+if(!localStorage.getItem('user')){alert('আগে Gmail দিয়ে Login করুন');location.href='index.html';return}
+if(!amt.value||amt.value<=0){alert('কত টাকা যোগ করবেন লিখুন');return}
+if(!trx.value){alert('bKash Transaction ID দিন');return}
+balance+=Number(amt.value);
+localStorage.setItem('balance',balance);
+bal.innerText=balance;
+alert('✅ ৳'+amt.value+' Wallet-এ যোগ হইছে!');
+amt.value='';trx.value='';
+}
+</script>
+</body>
+</html>
