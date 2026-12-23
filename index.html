@@ -8,96 +8,155 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f3f0ff;color:#1e1b4b;padding-bottom:78px}
 header{background:#6d28d9;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:20px;font-weight:900}
-.logo span{color:#facc15}
+.logo{font-size:20px;font-weight:900}.logo span{color:#facc15}
 .login{background:#fff;color:#6d28d9;border:0;padding:8px 16px;border-radius:20px;font-weight:700}
 .banner{margin:14px;border-radius:16px;padding:20px;color:#fff;background:linear-gradient(120deg,#e2136e,#ff4d94);box-shadow:0 8px 20px #0003;display:flex;gap:16px;align-items:center}
-.qr{background:#fff;padding:10px;border-radius:12px;text-align:center;color:#111;flex-shrink:0}
+.qr{background:#fff;padding:10px;border-radius:12px;text-align:center;flex-shrink:0}
 .qrbox{width:92px;height:92px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/18px 18px;border:6px solid #fff;outline:2px solid #111}
 .qr b{display:block;margin-top:7px;font-size:13px;color:#e2136e}
-.banner h1{font-size:25px;line-height:1.25}
-.banner h1 span{color:#ffe600}
+.banner h1{font-size:25px;line-height:1.25}.banner h1 span{color:#ffe600}
 .banner p{margin-top:8px;font-size:14px;line-height:1.5}
 .badge{display:inline-block;background:#fff;color:#e2136e;padding:5px 12px;border-radius:20px;font-weight:900;font-size:13px;margin-bottom:10px}
 h2{padding:6px 16px 12px;font-size:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px 24px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0002;text-decoration:none;color:#1e1b4b}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0002;color:#1e1b4b;cursor:pointer}
 .thumb{height:125px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;overflow:hidden}
 .thumb:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#ffffff2b;right:-55px;top:-70px}
 .auto{position:absolute;left:0;top:10px;background:#facc15;color:#111;font-size:11px;font-weight:900;padding:4px 9px;border-radius:0 12px 12px 0;z-index:2}
 .icon{font-size:58px;filter:drop-shadow(0 6px 6px #0006);z-index:1}
 .thumb b{position:absolute;bottom:9px;left:0;right:0;font-size:15px;text-shadow:0 2px 4px #000;z-index:1}
-.t1{background:linear-gradient(135deg,#111827,#374151)}
-.t2{background:linear-gradient(135deg,#7c2d12,#ea580c)}
-.t3{background:linear-gradient(135deg,#713f12,#eab308)}
-.t4{background:linear-gradient(135deg,#831843,#ec4899)}
-.t5{background:linear-gradient(135deg,#312e81,#7c3aed)}
-.t6{background:linear-gradient(135deg,#7f1d1d,#ef4444)}
+.t1{background:linear-gradient(135deg,#111827,#374151)}.t2{background:linear-gradient(135deg,#7c2d12,#ea580c)}
+.t3{background:linear-gradient(135deg,#713f12,#eab308)}.t4{background:linear-gradient(135deg,#831843,#ec4899)}
+.t5{background:linear-gradient(135deg,#312e81,#7c3aed)}.t6{background:linear-gradient(135deg,#7f1d1d,#ef4444)}
 .name{padding:13px 10px;text-align:center;font-weight:800;font-size:15px;min-height:58px}
 footer{background:#4c1d95;color:#fff;text-align:center;padding:20px 14px;font-size:14px}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:20;box-shadow:0 -3px 12px #0002}
 .bottomnav a{flex:1;text-align:center;text-decoration:none;color:#555;padding:9px 0 8px;font-size:12px;font-weight:700}
 .bottomnav a span{display:block;font-size:21px;margin-bottom:2px}
 .bottomnav a.active{color:#6d28d9}
+.page{display:none;padding:16px}
+.back{background:#6d28d9;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:700;margin-bottom:14px}
+.box{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #0001}
+.box h3{margin-bottom:12px}
+input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:10px}
+.pack{display:flex;justify-content:space-between;padding:14px;border:2px solid #e5e7eb;border-radius:10px;margin-bottom:10px;cursor:pointer;font-weight:700}
+.pack.sel{border-color:#6d28d9;background:#ede9fe}
+.pack b{color:#6d28d9}
+.orderbtn{width:100%;background:#16a34a;color:#fff;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modalbox{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:360px}
+.modalbox h3{text-align:center;margin-bottom:16px;font-size:21px}
+.close{float:right;background:none;border:0;font-size:22px}
+.orderitem{border-bottom:1px solid #eee;padding:10px 0;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">BD <span>Legend</span> TopUp</div>
-<button class="login">Login</button>
+<button class="login" id="loginBtn" onclick="openLogin()">Login</button>
 </header>
 
+<div id="homePage">
 <section class="banner">
 <div class="qr"><div class="qrbox"></div><b>bKash Bangla QR</b></div>
-<div>
-<div class="badge">bKash পেমেন্ট</div>
+<div><div class="badge">bKash পেমেন্ট</div>
 <h1>বিকাশে পেমেন্ট করুন<br><span>সহজে ও নিরাপদে!</span></h1>
-<p>Free Fire Diamond TopUp-এর জন্য বিকাশে পেমেন্ট করুন, ডেলিভারি পান দ্রুত।</p>
-</div>
+<p>Free Fire Diamond TopUp-এর জন্য বিকাশে পেমেন্ট করুন, ডেলিভারি পান দ্রুত।</p></div>
 </section>
 
 <h2>🎮 Free Fire TopUp</h2>
-<div class="grid">
-
-<a class="card" href="#">
-<div class="thumb t1"><span class="auto">Auto Delivery</span><div class="icon">👍</div><b>FF ID LIKE</b></div>
-<div class="name">FF ID Like [ BD Server ]</div>
-</a>
-
-<a class="card" href="#">
-<div class="thumb t2"><span class="auto">Auto Delivery</span><div class="icon">🔥</div><b>ID CODE</b></div>
-<div class="name">ID Code TopUp [ BD Server ]</div>
-</a>
-
-<a class="card" href="#">
-<div class="thumb t3"><span class="auto">Auto Delivery</span><div class="icon">💎</div><b>LEVEL UP PASS</b></div>
-<div class="name">New Level Up Pass [ BD Server ]</div>
-</a>
-
-<a class="card" href="#">
-<div class="thumb t4"><span class="auto">Auto Delivery</span><div class="icon">🎫</div><b>WEEKLY LITE</b></div>
-<div class="name">Weekly Lite [ BD Server ]</div>
-</a>
-
-<a class="card" href="#">
-<div class="thumb t5"><span class="auto">Auto Delivery</span><div class="icon">👑</div><b>WEEKLY / MONTHLY</b></div>
-<div class="name">Weekly/Monthly Offer [ BD Server ]</div>
-</a>
-
-<a class="card" href="#">
-<div class="thumb t6"><span class="auto">Auto Delivery</span><div class="icon">🇮🇩</div><b>INDONESIA</b></div>
-<div class="name">Indonesia Server [ ID Code ]</div>
-</a>
-
-</div>
+<div class="grid" id="grid"></div>
 <footer>©️ BD Legend TopUp<br>সবচেয়ে বিশ্বস্ত Free Fire TopUp সার্ভিস</footer>
+</div>
+
+<div class="page" id="detailPage">
+<button class="back" onclick="showHome()">← Back</button>
+<div class="box"><h3 id="detailTitle"></h3>
+<label><b>আপনার Player UID দিন</b></label>
+<input id="uid" type="number" placeholder="যেমন: 123456789">
+</div>
+<div class="box"><h3>Package বাছাই করুন</h3><div id="packs"></div></div>
+<button class="orderbtn" onclick="placeOrder()">Order করুন</button>
+</div>
+
+<div class="page" id="orderPage">
+<button class="back" onclick="showHome()">← Back</button>
+<div class="box"><h3>আমার Order</h3><div id="orderList">এখনো কোনো order করেন নাই।</div></div>
+</div>
+
+<div class="modal" id="loginModal">
+<div class="modalbox">
+<button class="close" onclick="closeLogin()">✕</button>
+<h3>Login করুন</h3>
+<input id="lname" placeholder="আপনার নাম">
+<input id="lphone" type="number" placeholder="মোবাইল নম্বর">
+<button class="orderbtn" onclick="doLogin()">Login</button>
+</div>
+</div>
 
 <nav class="bottomnav">
-<a href="#" class="active"><span>🏠</span>Home</a>
-<a href="#"><span>🛒</span>My Order</a>
-<a href="#"><span>👛</span>Wallet</a>
-<a href="#"><span>👤</span>Profile</a>
+<a href="#" class="active" onclick="showHome();return false"><span>🏠</span>Home</a>
+<a href="#" onclick="showOrders();return false"><span>🛒</span>My Order</a>
+<a href="#" onclick="alert('Wallet শীঘ্রই আসছে');return false"><span>👛</span>Wallet</a>
+<a href="#" onclick="openLogin();return false"><span>👤</span>Profile</a>
 </nav>
 
+<script>
+const data=[
+{n:"FF ID Like [ BD Server ]",t:"FF ID LIKE",i:"👍",c:"t1",p:[["100 Like",60],["200 Like",120],["500 Like",290],["1000 Like",570]]},
+{n:"ID Code TopUp [ BD Server ]",t:"ID CODE",i:"🔥",c:"t2",p:[["25 Diamond",35],["50 Diamond",65],["115 Diamond",145],["240 Diamond",285],["610 Diamond",720]]},
+{n:"New Level Up Pass [ BD Server ]",t:"LEVEL UP PASS",i:"💎",c:"t3",p:[["Level 6 Pass",55],["Level 10 Pass",85],["Level 15 Pass",125],["Level 20 Pass",165],["Level 25 Pass",210],["Level 30 Pass",260]]},
+{n:"Weekly Lite [ BD Server ]",t:"WEEKLY LITE",i:"🎫",c:"t4",p:[["Weekly Lite",55]]},
+{n:"Weekly/Monthly Offer [ BD Server ]",t:"WEEKLY / MONTHLY",i:"👑",c:"t5",p:[["Weekly Membership",165],["Monthly Membership",810]]},
+{n:"Indonesia Server [ ID Code ]",t:"INDONESIA",i:"🇮🇩",c:"t6",p:[["5 Diamond",15],["12 Diamond",30],["50 Diamond",75],["70 Diamond",100],["140 Diamond",195]]}
+];
+let cur=null,sel=null;
+const grid=document.getElementById('grid');
+data.forEach((d,idx)=>{
+grid.innerHTML+=`<div class="card" onclick="openDetail(${idx})">
+<div class="thumb ${d.c}"><span class="auto">Auto Delivery</span><div class="icon">${d.i}</div><b>${d.t}</b></div>
+<div class="name">${d.n}</div></div>`;
+});
+function hideAll(){homePage.style.display='none';detailPage.style.display='none';orderPage.style.display='none'}
+function showHome(){hideAll();homePage.style.display='block';window.scrollTo(0,0)}
+function openDetail(idx){
+cur=data[idx];sel=null;hideAll();detailPage.style.display='block';
+detailTitle.innerText=cur.n;uid.value='';
+packs.innerHTML='';
+cur.p.forEach((p,i)=>{
+packs.innerHTML+=`<div class="pack" id="pack${i}" onclick="selectPack(${i})"><span>💎 ${p[0]}</span><b>৳${p[1]}</b></div>`;
+});
+window.scrollTo(0,0);
+}
+function selectPack(i){
+sel=cur.p[i];
+document.querySelectorAll('.pack').forEach(e=>e.classList.remove('sel'));
+document.getElementById('pack'+i).classList.add('sel');
+}
+function placeOrder(){
+if(!uid.value){alert('আগে আপনার Player UID দিন');return}
+if(!sel){alert('আগে একটা Package বাছাই করুন');return}
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+orders.push({name:cur.n,pack:sel[0],price:sel[1],uid:uid.value});
+localStorage.setItem('orders',JSON.stringify(orders));
+alert('✅ Order সফল হইছে!\n'+sel[0]+' - ৳'+sel[1]+'\nUID: '+uid.value);
+showOrders();
+}
+function showOrders(){
+hideAll();orderPage.style.display='block';
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+orderList.innerHTML=orders.length?orders.map(o=>`<div class="orderitem"><b>${o.name}</b><br>${o.pack} - ৳${o.price}<br>UID: ${o.uid}</div>`).join(''):'এখনো কোনো order করেন নাই।';
+}
+function openLogin(){loginModal.style.display='flex'}
+function closeLogin(){loginModal.style.display='none'}
+function doLogin(){
+if(!lname.value||!lphone.value){alert('নাম আর মোবাইল নম্বর দুইটাই দিন');return}
+localStorage.setItem('user',lname.value);
+loginBtn.innerText=lname.value;
+closeLogin();
+alert('✅ Login হইছে, স্বাগতম '+lname.value+'!');
+}
+if(localStorage.getItem('user'))loginBtn.innerText=localStorage.getItem('user');
+</script>
 </body>
 </html>
