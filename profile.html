@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - BD Legend TopUp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f0ff;color:#1e1b4b;padding-bottom:78px}
+header{background:#6d28d9;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:20px;font-weight:900}.logo span{color:#facc15}
+.login{background:#fff;color:#6d28d9;border:0;padding:8px 16px;border-radius:20px;font-weight:700}
+.profile{margin:16px;border-radius:16px;padding:26px 20px;color:#fff;text-align:center;background:linear-gradient(120deg,#4c1d95,#9333ea);box-shadow:0 8px 20px #0003}
+.avatar{width:82px;height:82px;margin:0 auto 12px;background:#fff;color:#6d28d9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px}
+.profile h2{font-size:22px}
+.profile p{margin-top:5px;opacity:.9;font-size:14px}
+.box{background:#fff;border-radius:14px;padding:6px 16px;margin:0 16px 14px;box-shadow:0 4px 14px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #eee;font-weight:700}
+.row:last-child{border-bottom:0}
+.row b{color:#6d28d9}
+.logout{width:calc(100% - 32px);margin:0 16px;background:#dc2626;color:#fff;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;box-shadow:0 -3px 12px #0002}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;color:#555;padding:9px 0 8px;font-size:12px;font-weight:700}
+.bottomnav a span{display:block;font-size:21px;margin-bottom:2px}
+.bottomnav a.active{color:#6d28d9}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BD <span>Legend</span> TopUp</div>
+<button class="login" id="loginBtn" onclick="location.href='index.html'">Login</button>
+</header>
+
+<div class="profile">
+<div class="avatar">👤</div>
+<h2 id="uname">Guest User</h2>
+<p id="umail">Gmail দিয়ে Login করুন</p>
+</div>
+
+<div class="box">
+<div class="row"><span>👛 Wallet Balance</span><b>৳<span id="bal">0</span></b></div>
+<div class="row"><span>🛒 আমার মোট Order</span><b id="ocount">0</b></div>
+<div class="row"><span>🎮 Game</span><b>Free Fire</b></div>
+</div>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<nav class="bottomnav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="index.html"><span>🛒</span>My Order</a>
+<a href="wallet.html"><span>👛</span>Wallet</a>
+<a href="profile.html" class="active"><span>👤</span>Profile</a>
+</nav>
+
+<script>
+let user=localStorage.getItem('user');
+if(user){
+uname.innerText=user;
+umail.innerText=user+'@gmail.com';
+loginBtn.innerText=user;
+}
+bal.innerText=localStorage.getItem('balance')||0;
+ocount.innerText=JSON.parse(localStorage.getItem('orders')||'[]').length;
+function logout(){
+localStorage.removeItem('user');
+alert('Logout হইছে');
+location.href='index.html';
+}
+</script>
+</body>
+</html>
