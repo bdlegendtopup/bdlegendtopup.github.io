@@ -49,7 +49,6 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 .modalbox{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:360px}
 .modalbox h3{text-align:center;margin-bottom:16px;font-size:21px}
 .close{float:right;background:none;border:0;font-size:22px}
-.orderitem{border-bottom:1px solid #eee;padding:10px 0;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -81,11 +80,6 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 <button class="orderbtn" onclick="placeOrder()">Order করুন</button>
 </div>
 
-<div class="page" id="orderPage">
-<button class="back" onclick="showHome()">← Back</button>
-<div class="box"><h3>আমার Order</h3><div id="orderList">এখনো কোনো order করেন নাই।</div></div>
-</div>
-
 <div class="modal" id="loginModal">
 <div class="modalbox">
 <button class="close" onclick="closeLogin()">✕</button>
@@ -97,10 +91,10 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 </div>
 
 <nav class="bottomnav">
-<a href="#" class="active" onclick="showHome();return false"><span>🏠</span>Home</a>
-<a href="#" onclick="showOrders();return false"><span>🛒</span>My Order</a>
-<a href="#" onclick="alert('Wallet শীঘ্রই আসছে');return false"><span>👛</span>Wallet</a>
-<a href="#" onclick="openLogin();return false"><span>👤</span>Profile</a>
+<a href="index.html" class="active"><span>🏠</span>Home</a>
+<a href="order.html"><span>🛒</span>My Order</a>
+<a href="wallet.html"><span>👛</span>Wallet</a>
+<a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 
 <script>
@@ -119,10 +113,9 @@ grid.innerHTML+=`<div class="card" onclick="openDetail(${idx})">
 <div class="thumb ${d.c}"><span class="auto">Auto Delivery</span><div class="icon">${d.i}</div><b>${d.t}</b></div>
 <div class="name">${d.n}</div></div>`;
 });
-function hideAll(){homePage.style.display='none';detailPage.style.display='none';orderPage.style.display='none'}
-function showHome(){hideAll();homePage.style.display='block';window.scrollTo(0,0)}
+function showHome(){homePage.style.display='block';detailPage.style.display='none';window.scrollTo(0,0)}
 function openDetail(idx){
-cur=data[idx];sel=null;hideAll();detailPage.style.display='block';
+cur=data[idx];sel=null;homePage.style.display='none';detailPage.style.display='block';
 detailTitle.innerText=cur.n;uid.value='';
 packs.innerHTML='';
 cur.p.forEach((p,i)=>{
@@ -142,12 +135,7 @@ let orders=JSON.parse(localStorage.getItem('orders')||'[]');
 orders.push({name:cur.n,pack:sel[0],price:sel[1],uid:uid.value});
 localStorage.setItem('orders',JSON.stringify(orders));
 alert('✅ Order সফল হইছে!\n'+sel[0]+' - ৳'+sel[1]+'\nUID: '+uid.value);
-showOrders();
-}
-function showOrders(){
-hideAll();orderPage.style.display='block';
-let orders=JSON.parse(localStorage.getItem('orders')||'[]');
-orderList.innerHTML=orders.length?orders.map(o=>`<div class="orderitem"><b>${o.name}</b><br>${o.pack} - ৳${o.price}<br>UID: ${o.uid}</div>`).join(''):'এখনো কোনো order করেন নাই।';
+location.href='order.html';
 }
 function openLogin(){loginModal.style.display='flex'}
 function closeLogin(){loginModal.style.display='none'}
