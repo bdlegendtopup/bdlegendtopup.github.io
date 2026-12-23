@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Order - BD Legend TopUp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f0ff;color:#1e1b4b;padding-bottom:78px}
+header{background:#6d28d9;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:20px;font-weight:900}.logo span{color:#facc15}
+.login{background:#fff;color:#6d28d9;border:0;padding:8px 16px;border-radius:20px;font-weight:700}
+h2{padding:18px 16px 12px;font-size:21px}
+.box{background:#fff;border-radius:14px;padding:16px;margin:0 16px 14px;box-shadow:0 4px 14px #0001}
+.empty{text-align:center;padding:34px 16px;color:#666}
+.empty div{font-size:54px;margin-bottom:10px}
+.order{border:2px solid #ede9fe;border-radius:12px;padding:14px;margin-bottom:12px}
+.order h4{font-size:16px;margin-bottom:7px}
+.order p{font-size:14px;line-height:1.7;color:#444}
+.status{display:inline-block;background:#dcfce7;color:#15803d;padding:4px 11px;border-radius:16px;font-size:12px;font-weight:900;margin-top:7px}
+.btn{display:block;text-align:center;background:#6d28d9;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-size:16px;font-weight:900;margin:0 16px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;box-shadow:0 -3px 12px #0002}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;color:#555;padding:9px 0 8px;font-size:12px;font-weight:700}
+.bottomnav a span{display:block;font-size:21px;margin-bottom:2px}
+.bottomnav a.active{color:#6d28d9}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BD <span>Legend</span> TopUp</div>
+<button class="login" id="loginBtn" onclick="location.href='index.html'">Login</button>
+</header>
+
+<h2>🛒 আমার Order</h2>
+<div class="box" id="orderList"></div>
+<a class="btn" href="index.html">নতুন Order করুন</a>
+
+<nav class="bottomnav">
+<a href="index.html"><span>🏠</span>Home</a>
+<a href="order.html" class="active"><span>🛒</span>My Order</a>
+<a href="wallet.html"><span>👛</span>Wallet</a>
+<a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+
+<script>
+if(localStorage.getItem('user'))loginBtn.innerText=localStorage.getItem('user');
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+if(orders.length==0){
+orderList.innerHTML='<div class="empty"><div>🛒</div><b>এখনো কোনো order করেন নাই</b><br>Home থেকে package বাছাই কইরা order করুন।</div>';
+}else{
+orderList.innerHTML=orders.slice().reverse().map(o=>
+`<div class="order"><h4>${o.name}</h4>
+<p>💎 Package: <b>${o.pack}</b><br>
+💰 দাম: <b>৳${o.price}</b><br>
+🎮 Player UID: <b>${o.uid}</b></p>
+<span class="status">✅ Order সফল</span></div>`).join('');
+}
+</script>
+</body>
+</html>
