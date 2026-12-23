@@ -129,12 +129,21 @@ document.querySelectorAll('.pack').forEach(e=>e.classList.remove('sel'));
 document.getElementById('pack'+i).classList.add('sel');
 }
 function placeOrder(){
+if(!localStorage.getItem('user')){alert('আগে Login করুন');openLogin();return}
 if(!uid.value){alert('আগে আপনার Player UID দিন');return}
 if(!sel){alert('আগে একটা Package বাছাই করুন');return}
+let balance=parseInt(localStorage.getItem('balance')||'0');
+if(balance<sel[1]){
+alert('❌ Wallet-এ Balance নাই!\nদাম: ৳'+sel[1]+'\nআপনার Balance: ৳'+balance+'\nআগে টাকা যোগ করুন।');
+location.href='wallet.html';
+return;
+}
+balance=balance-sel[1];
+localStorage.setItem('balance',balance);
 let orders=JSON.parse(localStorage.getItem('orders')||'[]');
 orders.push({name:cur.n,pack:sel[0],price:sel[1],uid:uid.value});
 localStorage.setItem('orders',JSON.stringify(orders));
-alert('✅ Order সফল হইছে!\n'+sel[0]+' - ৳'+sel[1]+'\nUID: '+uid.value);
+alert('✅ Order সফল হইছে!\n'+sel[0]+' - ৳'+sel[1]+'\nUID: '+uid.value+'\nবাকি Balance: ৳'+balance);
 location.href='order.html';
 }
 function openLogin(){loginModal.style.display='flex'}
@@ -144,6 +153,7 @@ let g=document.getElementById('gmail').value.trim();
 if(!g.endsWith('@gmail.com')){alert('ঠিকমতো Gmail address দিন');return}
 let name=g.split('@')[0];
 localStorage.setItem('user',name);
+localStorage.setItem('gmail',g);
 loginBtn.innerText=name;
 closeLogin();
 alert('✅ Gmail দিয়ে Login হইছে!\n'+g);
