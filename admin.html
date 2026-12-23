@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BD Legend Admin</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;padding:15px}
+.card{background:#1e1e1e;padding:15px;margin:12px 0;border-radius:12px}
+input,button{padding:10px;margin:5px 0;width:100%;box-sizing:border-box;border-radius:8px;border:0}
+button{background:#00c853;color:#fff;font-weight:bold}
+.red{background:#d50000}.blue{background:#2962ff}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+<h2>👑 BD Legend Admin Panel</h2>
+
+<div class="card"><h3>⚙️ Site Settings</h3>
+<input id="banner" placeholder="Banner ছবির link">
+<input id="telegram" placeholder="Telegram link">
+<input id="whatsapp" placeholder="WhatsApp number">
+<input id="notice" placeholder="Notice লেখা">
+<button onclick="saveSettings()">✅ Save করো</button></div>
+
+<div class="card"><h3>💰 Balance যোগ করো</h3>
+<input id="uid" placeholder="User UID">
+<input id="amount" type="number" placeholder="কত টাকা?">
+<button onclick="addBalance()">Balance যোগ করো</button></div>
+
+<div class="card"><h3>📦 Orders</h3><div id="orders">Loading...</div></div>
+<div class="card"><h3>💎 Packages / দাম</h3><div id="products">Loading...</div></div>
+
+<script>
+const firebaseConfig={
+apiKey:"YOUR_API_KEY",
+authDomain:"bdlegendtopup.firebaseapp.com",
+projectId:"bdlegendtopup",
+storageBucket:"bdlegendtopup.appspot.com",
+messagingSenderId:"YOUR_SENDER_ID",
+appId:"YOUR_APP_ID"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+
+db.collection('settings').doc('site').onSnapshot(d=>{
+if(!d.exists)return;const s=d.data();
+banner.value=s.banner||'';telegram.value=s.telegram||'';
+whatsapp.value=s.whatsapp||'';notice.value=s.notice||'';});
+
+function saveSettings(){
+db.collection('settings').doc('site').set({
+banner:banner.value.trim(),telegram:telegram.value.trim(),
+whatsapp:whatsapp.value.trim(),notice:notice.value.trim()},
+{merge:true});alert('✅ Save হইছে');}
+
+async function addBalance(){
+const u=uid.value.trim(),a=Number(amount.value);
+if(!u||!a)return alert('UID আর টাকা দাও');
+await db.collection('users').doc(u).set(
+{balance:firebase.firestore.FieldValue.increment(a)},{merge:true});
+alert('✅ Balance যোগ হইছে');}
+
+db.collection('orders').onSnapshot(s=>{
+let h='';s.forEach(d=>{const o=d.data();
+h+=`<div class="card"><b>${o.product||o.package||'Order'}</b><br>
+User: ${o.email||o.uid||''}<br>Player ID: ${o.playerId||o.gameId||''}<br>
+টাকা: ${o.price||o.amount||''} | Status: <b>${o.status||'pending'}</b>
+<button onclick="setStatus('${d.id}','approved')">✅ Approve</button>
+<button class="red" onclick="setStatus('${d.id}','rejected')">❌ Reject</button></div>`;});
+orders.innerHTML=h||'কোনো order নাই';});
+
+function setStatus(id,status){
+db.collection('orders').doc(id).update({status});}
+
+db.collection('products').onSnapshot(s=>{
+let h='';s.forEach(d=>{const p=d.data();
+h+=`<div class="card"><b>${p.name||d.id}</b>
+<input id="price-${d.id}" type="number" value="${p.price||0}">
+<button class="blue" onclick="savePrice('${d.id}')">দাম Save করো</button></div>`;});
+products.innerHTML=h||'কোনো package নাই';});
+
+function savePrice(id){
+db.collection('products').doc(id).update(
+{price:Number(document.getElementById('price-'+id).value)});
+alert('✅ দাম বদলাইছে');}
+</script></body></html><!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BD Legend Admin</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;padding:15px}
+.card{background:#1e1e1e;padding:15px;margin:12px 0;border-radius:12px}
+input,button{padding:10px;margin:5px 0;width:100%;box-sizing:border-box;border-radius:8px;border:0}
+button{background:#00c853;color:#fff;font-weight:bold}
+.red{background:#d50000}.blue{background:#2962ff}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+<h2>👑 BD Legend Admin Panel</h2>
+
+<div class="card"><h3>⚙️ Site Settings</h3>
+<input id="banner" placeholder="Banner ছবির link">
+<input id="telegram" placeholder="Telegram link">
+<input id="whatsapp" placeholder="WhatsApp number">
+<input id="notice" placeholder="Notice লেখা">
+<button onclick="saveSettings()">✅ Save করো</button></div>
+
+<div class="card"><h3>💰 Balance যোগ করো</h3>
+<input id="uid" placeholder="User UID">
+<input id="amount" type="number" placeholder="কত টাকা?">
+<button onclick="addBalance()">Balance যোগ করো</button></div>
+
+<div class="card"><h3>📦 Orders</h3><div id="orders">Loading...</div></div>
+<div class="card"><h3>💎 Packages / দাম</h3><div id="products">Loading...</div></div>
+
+<script>
+const firebaseConfig={
+apiKey:"YOUR_API_KEY",
+authDomain:"bdlegendtopup.firebaseapp.com",
+projectId:"bdlegendtopup",
+storageBucket:"bdlegendtopup.appspot.com",
+messagingSenderId:"YOUR_SENDER_ID",
+appId:"YOUR_APP_ID"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+
+db.collection('settings').doc('site').onSnapshot(d=>{
+if(!d.exists)return;const s=d.data();
+banner.value=s.banner||'';telegram.value=s.telegram||'';
+whatsapp.value=s.whatsapp||'';notice.value=s.notice||'';});
+
+function saveSettings(){
+db.collection('settings').doc('site').set({
+banner:banner.value.trim(),telegram:telegram.value.trim(),
+whatsapp:whatsapp.value.trim(),notice:notice.value.trim()},
+{merge:true});alert('✅ Save হইছে');}
+
+async function addBalance(){
+const u=uid.value.trim(),a=Number(amount.value);
+if(!u||!a)return alert('UID আর টাকা দাও');
+await db.collection('users').doc(u).set(
+{balance:firebase.firestore.FieldValue.increment(a)},{merge:true});
+alert('✅ Balance যোগ হইছে');}
+
+db.collection('orders').onSnapshot(s=>{
+let h='';s.forEach(d=>{const o=d.data();
+h+=`<div class="card"><b>${o.product||o.package||'Order'}</b><br>
+User: ${o.email||o.uid||''}<br>Player ID: ${o.playerId||o.gameId||''}<br>
+টাকা: ${o.price||o.amount||''} | Status: <b>${o.status||'pending'}</b>
+<button onclick="setStatus('${d.id}','approved')">✅ Approve</button>
+<button class="red" onclick="setStatus('${d.id}','rejected')">❌ Reject</button></div>`;});
+orders.innerHTML=h||'কোনো order নাই';});
+
+function setStatus(id,status){
+db.collection('orders').doc(id).update({status});}
+
+db.collection('products').onSnapshot(s=>{
+let h='';s.forEach(d=>{const p=d.data();
+h+=`<div class="card"><b>${p.name||d.id}</b>
+<input id="price-${d.id}" type="number" value="${p.price||0}">
+<button class="blue" onclick="savePrice('${d.id}')">দাম Save করো</button></div>`;});
+products.innerHTML=h||'কোনো package নাই';});
+
+function savePrice(id){
+db.collection('products').doc(id).update(
+{price:Number(document.getElementById('price-'+id).value)});
+alert('✅ দাম বদলাইছে');}
+</script></body></html>
