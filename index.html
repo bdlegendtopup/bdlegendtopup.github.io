@@ -6,7 +6,7 @@
 <title>BD Legend TopUp</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f3f0ff;color:#1e1b4b}
+body{background:#f3f0ff;color:#1e1b4b;padding-bottom:78px}
 header{background:#6d28d9;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .logo{font-size:20px;font-weight:900}
 .logo span{color:#facc15}
@@ -35,6 +35,10 @@ h2{padding:6px 16px 12px;font-size:20px}
 .t6{background:linear-gradient(135deg,#7f1d1d,#ef4444)}
 .name{padding:13px 10px;text-align:center;font-weight:800;font-size:15px;min-height:58px}
 footer{background:#4c1d95;color:#fff;text-align:center;padding:20px 14px;font-size:14px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:20;box-shadow:0 -3px 12px #0002}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;color:#555;padding:9px 0 8px;font-size:12px;font-weight:700}
+.bottomnav a span{display:block;font-size:21px;margin-bottom:2px}
+.bottomnav a.active{color:#6d28d9}
 </style>
 </head>
 <body>
@@ -87,5 +91,13 @@ footer{background:#4c1d95;color:#fff;text-align:center;padding:20px 14px;font-si
 
 </div>
 <footer>©️ BD Legend TopUp<br>সবচেয়ে বিশ্বস্ত Free Fire TopUp সার্ভিস</footer>
+
+<nav class="bottomnav">
+<a href="#" class="active"><span>🏠</span>Home</a>
+<a href="#"><span>🛒</span>My Order</a>
+<a href="#"><span>👛</span>Wallet</a>
+<a href="#"><span>👤</span>Profile</a>
+</nav>
+
 </body>
 </html>
