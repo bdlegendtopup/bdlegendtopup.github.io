@@ -43,6 +43,8 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 .pack.sel{border-color:#6d28d9;background:#ede9fe}
 .pack b{color:#6d28d9}
 .orderbtn{width:100%;background:#16a34a;color:#fff;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:900}
+.gmailbtn{width:100%;background:#fff;color:#111;border:2px solid #ddd;padding:14px;border-radius:12px;font-size:16px;font-weight:800;margin-bottom:14px}
+.gmailbtn b{color:#ea4335;font-size:20px}
 .modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:20px}
 .modalbox{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:360px}
 .modalbox h3{text-align:center;margin-bottom:16px;font-size:21px}
@@ -88,8 +90,8 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 <div class="modalbox">
 <button class="close" onclick="closeLogin()">✕</button>
 <h3>Login করুন</h3>
-<input id="lname" placeholder="আপনার নাম">
-<input id="lphone" type="number" placeholder="মোবাইল নম্বর">
+<button class="gmailbtn" onclick="document.getElementById('gmail').focus()"><b>G</b> &nbsp;Gmail দিয়ে Login করুন</button>
+<input id="gmail" type="email" placeholder="আপনার Gmail address দিন">
 <button class="orderbtn" onclick="doLogin()">Login</button>
 </div>
 </div>
@@ -150,11 +152,13 @@ orderList.innerHTML=orders.length?orders.map(o=>`<div class="orderitem"><b>${o.n
 function openLogin(){loginModal.style.display='flex'}
 function closeLogin(){loginModal.style.display='none'}
 function doLogin(){
-if(!lname.value||!lphone.value){alert('নাম আর মোবাইল নম্বর দুইটাই দিন');return}
-localStorage.setItem('user',lname.value);
-loginBtn.innerText=lname.value;
+let g=document.getElementById('gmail').value.trim();
+if(!g.endsWith('@gmail.com')){alert('ঠিকমতো Gmail address দিন');return}
+let name=g.split('@')[0];
+localStorage.setItem('user',name);
+loginBtn.innerText=name;
 closeLogin();
-alert('✅ Login হইছে, স্বাগতম '+lname.value+'!');
+alert('✅ Gmail দিয়ে Login হইছে!\n'+g);
 }
 if(localStorage.getItem('user'))loginBtn.innerText=localStorage.getItem('user');
 </script>
