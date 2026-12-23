@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BD Legend TopUp</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:15px}
+h1{color:#facc15;text-align:center}h2{color:#facc15}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin:12px 0}
+input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box;font-size:16px}
+button{background:#facc15;font-weight:bold;cursor:pointer}
+.green{background:#22c55e;color:#fff}.red{background:#ef4444;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pkg{background:#334155;padding:12px;border-radius:10px;text-align:center;cursor:pointer}
+.pkg.sel{outline:3px solid #facc15}.price{color:#facc15;font-weight:bold}
+.hide{display:none}.small{font-size:14px;color:#cbd5e1}
+</style></head><body>
+<h1>💎 BD Legend TopUp</h1>
+<p style="text-align:center">Free Fire Diamond • Weekly • Monthly • Like</p>
+
+<div id="authBox" class="card">
+<h2>Login / Account খুলুন</h2>
+<input id="email" type="email" placeholder="Gmail">
+<input id="pass" type="password" placeholder="Password (কমপক্ষে 6 অক্ষর)">
+<button onclick="signup()">নতুন Account খুলুন</button>
+<button class="green" onclick="login()">Login করুন</button>
+<button onclick="googleLogin()">Google দিয়া Login</button>
+<p id="authMsg" class="small"></p>
+</div>
+
+<div id="userBox" class="card hide">
+<p>👤 <b id="userEmail"></b></p>
+<p>💰 Balance: <b id="balance">0</b> টাকা</p>
+<button class="red" onclick="logout()">Logout</button>
+</div>
+
+<div id="shopBox" class="card hide">
+<h2>Package বাছুন</h2>
+<div id="pkgs" class="grid"></div>
+<input id="uid" placeholder="আপনার Free Fire UID">
+<input id="playerName" placeholder="Game-এর নাম (ঐচ্ছিক)">
+<button class="green" onclick="placeOrder()">Order করুন</button>
+<p id="orderMsg" class="small"></p>
+</div>
+
+<div id="walletBox" class="card hide">
+<h2>Balance যোগ করুন</h2>
+<p>bKash (Send Money): <b>01326429535</b></p>
+<p>Nagad (Send Money): <b>01742277613</b></p>
+<select id="payMethod"><option>bKash</option><option>Nagad</option></select>
+<input id="depAmount" type="number" placeholder="কত টাকা পাঠাইছেন">
+<input id="trx" placeholder="Transaction ID (TrxID)">
+<input id="sender" placeholder="যেই number থেইকা পাঠাইছেন">
+<button onclick="deposit()">টাকা পাঠাইছি, জমা দিন</button>
+<p id="depMsg" class="small"></p>
+</div>
+
+<div id="myBox" class="card hide"><h2>আমার Order</h2><div id="myOrders"></div></div>
+
+<div id="adminBox" class="card hide">
+<h2>👑 Admin Panel</h2>
+<h3>Deposit Request</h3><div id="admDeposits"></div>
+<h3>সব Order</h3><div id="admOrders"></div>
+<h3>দাম বদলান</h3><div id="priceEdit"></div>
+<button class="green" onclick="savePrices()">দাম Save করুন</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyDn6JjHCFAvbktSCx1fZ1Jsg8_1Yca6U2c",
+authDomain:"bdlegendtopup.firebaseapp.com",
+projectId:"bdlegendtopup",
+storageBucket:"bdlegendtopup.firebasestorage.app",
+messagingSenderId:"900686151889",
+appId:"1:900686151889:web:efdfe77fef5c8f9663c5f0"});
+const auth=firebase.auth(),db=firebase.firestore();
+const ADMIN="mdmanikahmed20212021@gmail.com";
+let products=[
+{name:"50 Diamond",price:35},{name:"115 Diamond",price:80},
+{name:"240 Diamond",price:160},{name:"355 Diamond",price:240},
+{name:"480 Diamond",price:320},{name:"610 Diamond",price:400},
+{name:"1240 Diamond",price:800},{name:"2530 Diamond",price:1600},
+{name:"Weekly Membership",price:160},{name:"Monthly Membership",price:800},
+{name:"Level Up Pass",price:160},{name:"Booyah Pass",price:320},
+{name:"Evo Access 3 Day",price:90},{name:"Evo Access 7 Day",price:160},
+{name:"Evo Access 30 Day",price:480},{name:"100 Like",price:60},
+{name:"500 Like",price:280},{name:"1000 Like",price:550}];
+let selected=null,me=null,myBalance=0;
+const $=id=>document.getElementById(id);
+function showPkgs(){
+$("pkgs").innerHTML=products.map((p,i)=>
+`<div class="pkg ${selected==i?'sel':''}" onclick="selected=${i};showPkgs()">${p.name}<br><span class="price">${p.price} টাকা</span></div>`).join("");
+$("priceEdit").innerHTML=products.map((p,i)=>
+`<label class="small">${p.name}</label><input type="number" id="pr${i}" value="${p.price}">`).join("");
+}
+async function loadPrices(){
+try{let d=await db.collection("products").doc("prices").get();
+if(d.exists&&d.data().items)products=d.data().items;}catch(e){}
+showPkgs();
+}
+loadPrices();
+async function signup(){try{await auth.createUserWithEmailAndPassword($("email").value,$("pass").value);}
+catch(e){$("authMsg").innerText=e.message;}}
+async function login(){try{await auth.signInWithEmailAndPassword($("email").value,$("pass").value);}
+catch(e){$("authMsg").innerText=e.message;}}
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
+catch(e){$("authMsg").innerText=e.message;}}
+function logout(){auth.signOut();}
+auth.onAuthStateChanged(async u=>{
+me=u;
+["userBox","shopBox","walletBox","myBox"].forEach(id=>$(id).classList.toggle("hide",!u));
+$("authBox").classList.toggle("hide",!!u);
+$("adminBox").classList.toggle("hide",!(u&&u.email==ADMIN));
+if(!u)return;
+$("userEmail").innerText=u.email;
+let ref=db.collection("users").doc(u.uid),d=await ref.get();
+if(!d.exists)await ref.set({email:u.email,balance:0,createdAt:Date.now()});
+ref.onSnapshot(s=>{myBalance=s.data().balance||0;$("balance").innerText=myBalance;});
+db.collection("orders").where("uid","==",u.uid).onSnapshot(s=>{
+$("myOrders").innerHTML=s.docs.map(x=>{let o=x.data();
+return `<p>${o.package} - ${o.price} টাকা<br>UID: ${o.gameUid}<br>Status: <b>${o.status}</b></p><hr>`;}).join("")||"কোনো order নাই";});
+if(u.email==ADMIN)loadAdmin();
+});
+async function placeOrder(){
+if(selected===null)return $("orderMsg").innerText="আগে package বাছুন";
+if(!$("uid").value)return $("orderMsg").innerText="UID দিন";
+let p=products[selected];
+if(myBalance<p.price)return $("orderMsg").innerText="Balance কম আছে, আগে balance যোগ করুন";
+await db.collection("orders").add({uid:me.uid,email:me.email,package:p.name,price:p.price,
+gameUid:$("uid").value,playerName:$("playerName").value,status:"Pending",createdAt:Date.now()});
+$("orderMsg").innerText="✅ Order হইছে! Admin check কইরা দিয়া দিবো।";
+}
+async function deposit(){
+if(!$("depAmount").value||!$("trx").value)return $("depMsg").innerText="টাকার পরিমাণ আর TrxID দিন";
+await db.collection("deposits").add({uid:me.uid,email:me.email,method:$("payMethod").value,
+amount:Number($("depAmount").value),trx:$("trx").value,sender:$("sender").value,
+status:"Pending",createdAt:Date.now()});
+$("depMsg").innerText="✅ জমা হইছে! Admin check কইরা balance যোগ কইরা দিবো।";
+}
+function loadAdmin(){
+db.collection("deposits").onSnapshot(s=>{
+$("admDeposits").innerHTML=s.docs.map(x=>{let d=x.data();
+return `<p>${d.email}<br>${d.method} ${d.amount} টাকা, TrxID: ${d.trx}, From: ${d.sender}<br>Status: <b>${d.status}</b>
+${d.status=="Pending"?`<button class="green" onclick="approveDep('${x.id}','${d.uid}',${d.amount})">Approve, Balance যোগ করুন</button>`:""}</p><hr>`;}).join("")||"নাই";});
+db.collection("orders").onSnapshot(s=>{
+$("admOrders").innerHTML=s.docs.map(x=>{let o=x.data();
+return `<p>${o.email}<br>${o.package} - ${o.price} টাকা<br>UID: ${o.gameUid} ${o.playerName||""}<br>Status: <b>${o.status}</b>
+${o.status=="Pending"?`<button class="green" onclick="doneOrder('${x.id}','${o.uid}',${o.price})">Done, Balance কাটুন</button>`:""}</p><hr>`;}).join("")||"নাই";});
+}
+async function approveDep(id,uid,amount){
+let ref=db.collection("users").doc(uid),d=await ref.get();
+await ref.update({balance:(d.data().balance||0)+amount});
+await db.collection("deposits").doc(id).update({status:"Approved"});
+alert("Balance যোগ হইছে");
+}
+async function doneOrder(id,uid,price){
+let ref=db.collection("users").doc(uid),d=await ref.get();
+await ref.update({balance:(d.data().balance||0)-price});
+await db.collection("orders").doc(id).update({status:"Done"});
+alert("Order done, balance কাটা হইছে");
+}
+async function savePrices(){
+products=products.map((p,i)=>({name:p.name,price:Number($("pr"+i).value)}));
+await db.collection("products").doc("prices").set({items:products});
+showPkgs();alert("দাম save হইছে");
+}
+</script></body></html>
