@@ -1,169 +1,164 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BD Legend TopUp</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:15px}
-h1{color:#facc15;text-align:center}h2{color:#facc15}
-.card{background:#1e293b;padding:15px;border-radius:12px;margin:12px 0}
-input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box;font-size:16px}
-button{background:#facc15;font-weight:bold;cursor:pointer}
-.green{background:#22c55e;color:#fff}.red{background:#ef4444;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pkg{background:#334155;padding:12px;border-radius:10px;text-align:center;cursor:pointer}
-.pkg.sel{outline:3px solid #facc15}.price{color:#facc15;font-weight:bold}
-.hide{display:none}.small{font-size:14px;color:#cbd5e1}
-</style></head><body>
-<h1>💎 BD Legend TopUp</h1>
-<p style="text-align:center">Free Fire Diamond • Weekly • Monthly • Like</p>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f1ff;color:#1d1433;padding-bottom:85px}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px #0003}
+.logo{font-size:21px;font-weight:900}.logo span{color:#facc15}
+.headbtns{display:flex;gap:8px;align-items:center}
+.wallet{background:#ffffff26;padding:8px 11px;border-radius:20px;font-weight:700;font-size:14px}
+.login{background:#fff;color:#6d28d9;border:0;padding:9px 16px;border-radius:20px;font-weight:900}
+.wrap{max-width:760px;margin:auto;padding:14px}
+.banner{border-radius:20px;padding:28px 20px;color:#fff;background:linear-gradient(120deg,#312e81,#7c3aed 55%,#db2777);box-shadow:0 12px 30px #7c3aed55}
+.banner h1{font-size:30px;line-height:1.15}.banner p{margin-top:8px;opacity:.92}
+.banner b{display:inline-block;margin-top:14px;background:#facc15;color:#111;padding:9px 14px;border-radius:20px}
+.support{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.support a{text-align:center;text-decoration:none;color:#fff;font-weight:900;padding:14px;border-radius:14px}
+.tg{background:#229ed9}.wa{background:#22c55e}
+h2{margin:18px 2px 12px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #5b21b61c;cursor:pointer;position:relative}
+.thumb{height:92px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#4c1d95,#9333ea)}
+.card:nth-child(2) .thumb{background:linear-gradient(135deg,#be123c,#f97316)}
+.card:nth-child(3) .thumb{background:linear-gradient(135deg,#0369a1,#06b6d4)}
+.card:nth-child(4) .thumb{background:linear-gradient(135deg,#a16207,#eab308)}
+.card:nth-child(5) .thumb{background:linear-gradient(135deg,#15803d,#84cc16)}
+.card:nth-child(6) .thumb{background:linear-gradient(135deg,#be185d,#ec4899)}
+.auto{position:absolute;top:7px;left:7px;background:#16a34a;color:#fff;font-size:10px;font-weight:900;padding:4px 7px;border-radius:12px}
+.card p{padding:10px 7px;text-align:center;font-weight:800;font-size:13px;min-height:52px}
+.notice{background:#fff;border-left:5px solid #7c3aed;border-radius:12px;padding:14px;margin-top:16px;line-height:1.6}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -4px 20px #0002;z-index:60}
+.bottom button{border:0;background:#fff;padding:9px 2px;font-size:11px;font-weight:700;color:#555}
+.bottom button span{display:block;font-size:20px}
+.bottom .add{color:#6d28d9}.bottom .add span{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;width:44px;height:44px;line-height:44px;border-radius:50%;margin:-24px auto 2px;box-shadow:0 8px 18px #7c3aed66}
+.page{display:none}.back{background:#ede9fe;color:#6d28d9;border:0;padding:10px 15px;border-radius:20px;font-weight:900}
+.ptitle{font-size:24px;margin:14px 0 4px}.psub{color:#666;margin-bottom:14px}
+.box{background:#fff;border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 5px 18px #5b21b614}
+.box h3{margin-bottom:13px}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pack{border:2px solid #e5e0ff;background:#fbfaff;border-radius:13px;padding:13px;text-align:left;cursor:pointer}
+.pack b{display:block;font-size:14px}.pack span{color:#6d28d9;font-weight:900}
+.pack.sel{border-color:#7c3aed;background:#ede9fe}
+.pack.out{opacity:.45}
+input{width:100%;padding:15px;border:2px solid #e5e0ff;border-radius:13px;font-size:16px;outline:none}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{padding:15px;border:2px solid #e5e0ff;background:#fff;border-radius:13px;font-weight:900;cursor:pointer}
+.pay button.sel{border-color:#7c3aed;background:#ede9fe;color:#6d28d9}
+.buy{width:100%;border:0;padding:17px;border-radius:15px;background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;font-size:18px;font-weight:900;box-shadow:0 10px 24px #7c3aed55}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:100;align-items:center;justify-content:center;padding:18px}
+.modalbox{background:#fff;width:100%;max-width:390px;border-radius:22px;padding:28px 22px;text-align:center}
+.modalbox h2{margin:0 0 8px}.modalbox p{color:#666;margin-bottom:20px}
+.google{width:100%;padding:15px;border:2px solid #ddd;background:#fff;border-radius:14px;font-size:16px;font-weight:900}
+.close{margin-top:14px;border:0;background:none;color:#888;font-weight:700}
+@media(max-width:420px){.thumb{height:78px}.banner h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BD <span>Legend</span> TopUp</div>
+<div class="headbtns"><div class="wallet">৳ 0</div><button class="login" onclick="showLogin()">Login</button></div>
+</header>
 
-<div id="authBox" class="card">
-<h2>Login / Account খুলুন</h2>
-<input id="email" type="email" placeholder="Gmail">
-<input id="pass" type="password" placeholder="Password (কমপক্ষে 6 অক্ষর)">
-<button onclick="signup()">নতুন Account খুলুন</button>
-<button class="green" onclick="login()">Login করুন</button>
-<button onclick="googleLogin()">Google দিয়া Login</button>
-<p id="authMsg" class="small"></p>
+<main class="wrap" id="home">
+<section class="banner">
+<h1>Free Fire TopUp<br>সবচেয়ে কম দামে!</h1>
+<p>Auto Delivery • Instant Payment • 24/7 Service</p>
+<b>⚡ এখনই TopUp করো</b>
+</section>
+
+<div class="support">
+<a class="tg" href="#">✈️ Telegram Support</a>
+<a class="wa" href="#">💬 WhatsApp Support</a>
 </div>
 
-<div id="userBox" class="card hide">
-<p>👤 <b id="userEmail"></b></p>
-<p>💰 Balance: <b id="balance">0</b> টাকা</p>
-<button class="red" onclick="logout()">Logout</button>
+<h2>🔥 FF Topup</h2>
+<div class="grid" id="products"></div>
+
+<div class="notice"><b>কিভাবে কিনবা?</b><br>Product বাছাই করো → Pack বাছাই করো → UID দাও → Wallet Pay অথবা Instant Pay দিয়া payment করো। Payment হইলেই auto delivery হইয়া যাইবো।</div>
+</main>
+
+<main class="wrap page" id="productPage">
+<button class="back" onclick="goHome()">← Back</button>
+<div class="ptitle" id="pTitle"></div>
+<div class="psub">Auto Delivery • সঠিক UID দাও</div>
+
+<div class="box"><h3>1. Select Recharge</h3><div class="packs" id="packs"></div></div>
+
+<div class="box"><h3>2. Account Info</h3><input id="uid" placeholder="এখানে আইডি কোড দিন"></div>
+
+<div class="box"><h3>3. Select one option</h3>
+<div class="pay">
+<button id="walletPay" onclick="selectPay('Wallet')">👛 Wallet Pay</button>
+<button id="instantPay" class="sel" onclick="selectPay('Instant')">⚡ Instant Pay<br><small>bKash / Nagad / Rocket</small></button>
+</div></div>
+
+<button class="buy" onclick="buyNow()">Buy Now</button>
+</main>
+
+<nav class="bottom">
+<button onclick="goHome()"><span>🏠</span>Home</button>
+<button onclick="needLogin()"><span>🧾</span>My Orders</button>
+<button class="add" onclick="needLogin()"><span>+</span>Add Money</button>
+<button onclick="needLogin()"><span>🎟️</span>My Codes</button>
+<button onclick="needLogin()"><span>👤</span>My Account</button>
+</nav>
+
+<div class="modal" id="loginModal">
+<div class="modalbox">
+<h2>Welcome Back 👋</h2>
+<p>শুধু Gmail দিয়া login করা যাইবো</p>
+<button class="google" onclick="alert('Part 2 তে Gmail login চালু হইবো')">G &nbsp; Continue with Google</button>
+<br><button class="close" onclick="hideLogin()">বন্ধ করো</button>
+</div>
 </div>
 
-<div id="shopBox" class="card hide">
-<h2>Package বাছুন</h2>
-<div id="pkgs" class="grid"></div>
-<input id="uid" placeholder="আপনার Free Fire UID">
-<input id="playerName" placeholder="Game-এর নাম (ঐচ্ছিক)">
-<button class="green" onclick="placeOrder()">Order করুন</button>
-<p id="orderMsg" class="small"></p>
-</div>
-
-<div id="walletBox" class="card hide">
-<h2>Balance যোগ করুন</h2>
-<p>bKash (Send Money): <b>01326429535</b></p>
-<p>Nagad (Send Money): <b>01742277613</b></p>
-<select id="payMethod"><option>bKash</option><option>Nagad</option></select>
-<input id="depAmount" type="number" placeholder="কত টাকা পাঠাইছেন">
-<input id="trx" placeholder="Transaction ID (TrxID)">
-<input id="sender" placeholder="যেই number থেইকা পাঠাইছেন">
-<button onclick="deposit()">টাকা পাঠাইছি, জমা দিন</button>
-<p id="depMsg" class="small"></p>
-</div>
-
-<div id="myBox" class="card hide"><h2>আমার Order</h2><div id="myOrders"></div></div>
-
-<div id="adminBox" class="card hide">
-<h2>👑 Admin Panel</h2>
-<h3>Deposit Request</h3><div id="admDeposits"></div>
-<h3>সব Order</h3><div id="admOrders"></div>
-<h3>দাম বদলান</h3><div id="priceEdit"></div>
-<button class="green" onclick="savePrices()">দাম Save করুন</button>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyDn6JjHCFAvbktSCx1fZ1Jsg8_1Yca6U2c",
-authDomain:"bdlegendtopup.firebaseapp.com",
-projectId:"bdlegendtopup",
-storageBucket:"bdlegendtopup.firebasestorage.app",
-messagingSenderId:"900686151889",
-appId:"1:900686151889:web:efdfe77fef5c8f9663c5f0"});
-const auth=firebase.auth(),db=firebase.firestore();
-const ADMIN="mdmanikahmed20212021@gmail.com";
-let products=[
-{name:"50 Diamond",price:35},{name:"115 Diamond",price:80},
-{name:"240 Diamond",price:160},{name:"355 Diamond",price:240},
-{name:"480 Diamond",price:320},{name:"610 Diamond",price:400},
-{name:"1240 Diamond",price:800},{name:"2530 Diamond",price:1600},
-{name:"Weekly Membership",price:160},{name:"Monthly Membership",price:800},
-{name:"Level Up Pass",price:160},{name:"Booyah Pass",price:320},
-{name:"Evo Access 3 Day",price:90},{name:"Evo Access 7 Day",price:160},
-{name:"Evo Access 30 Day",price:480},{name:"100 Like",price:60},
-{name:"500 Like",price:280},{name:"1000 Like",price:550}];
-let selected=null,me=null,myBalance=0;
-const $=id=>document.getElementById(id);
-function showPkgs(){
-$("pkgs").innerHTML=products.map((p,i)=>
-`<div class="pkg ${selected==i?'sel':''}" onclick="selected=${i};showPkgs()">${p.name}<br><span class="price">${p.price} টাকা</span></div>`).join("");
-$("priceEdit").innerHTML=products.map((p,i)=>
-`<label class="small">${p.name}</label><input type="number" id="pr${i}" value="${p.price}">`).join("");
-}
-async function loadPrices(){
-try{let d=await db.collection("products").doc("prices").get();
-if(d.exists&&d.data().items)products=d.data().items;}catch(e){}
-showPkgs();
-}
-loadPrices();
-async function signup(){try{await auth.createUserWithEmailAndPassword($("email").value,$("pass").value);}
-catch(e){$("authMsg").innerText=e.message;}}
-async function login(){try{await auth.signInWithEmailAndPassword($("email").value,$("pass").value);}
-catch(e){$("authMsg").innerText=e.message;}}
-async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
-catch(e){$("authMsg").innerText=e.message;}}
-function logout(){auth.signOut();}
-auth.onAuthStateChanged(async u=>{
-me=u;
-["userBox","shopBox","walletBox","myBox"].forEach(id=>$(id).classList.toggle("hide",!u));
-$("authBox").classList.toggle("hide",!!u);
-$("adminBox").classList.toggle("hide",!(u&&u.email==ADMIN));
-if(!u)return;
-$("userEmail").innerText=u.email;
-let ref=db.collection("users").doc(u.uid),d=await ref.get();
-if(!d.exists)await ref.set({email:u.email,balance:0,createdAt:Date.now()});
-ref.onSnapshot(s=>{myBalance=s.data().balance||0;$("balance").innerText=myBalance;});
-db.collection("orders").where("uid","==",u.uid).onSnapshot(s=>{
-$("myOrders").innerHTML=s.docs.map(x=>{let o=x.data();
-return `<p>${o.package} - ${o.price} টাকা<br>UID: ${o.gameUid}<br>Status: <b>${o.status}</b></p><hr>`;}).join("")||"কোনো order নাই";});
-if(u.email==ADMIN)loadAdmin();
+const DATA=[
+{name:"FF ID Like",icon:"❤️",packs:[["100 Like",12],["200 FF Like",20]]},
+{name:"ID Code TopUp (BD)",icon:"💎",packs:[["Weekly",157],["Monthly",785],["25 Diamond",23],["50 Diamond",37],["100 Diamond",70],["115 Diamond",79],["240 Diamond",158],["355 Diamond",237],["505 Diamond",338],["610 Diamond",400],["850 Diamond",557],["1090 Diamond",716],["1240 Diamond",800],["2530 Diamond",1610],["5060 Diamond",3220],["7590 Diamond",4830],["10120 Diamond",6440]]},
+{name:"New Level Up Pass",icon:"⬆️",packs:[["Level 6",43],["Level 10",75],["Level 15",75],["Level 20",75],["Level 25",75],["Level 30",105],["Full Level Up (1270 Diamond)",448]]},
+{name:"Weekly Lite",icon:"🎫",packs:[["1x Weekly Lite",40],["2x Weekly Lite",80],["3x Weekly Lite",120],["5x Weekly Lite",200]]},
+{name:"Weekly/Monthly Offer",icon:"🔥",packs:[["Weekly",158],["2X Weekly",316],["3X Weekly",474],["5X Weekly",790],["Monthly",789],["2X Monthly",1575],["1 Weekly + 1 Monthly",945],["5X Monthly",3900],["4 Weekly + 1 Monthly",1410]]},
+{name:"Indonesia Server",icon:"🌏",packs:[["5 Diamond",10],["50 Diamond",65],["70 Diamond",90],["100 Diamond",130],["140 Diamond",180],["355 Diamond",445],["720 Diamond",890],["7290 Diamond",8800],["Weekly",255],["Monthly",820],["Level Up Pass (Indo) - STOCK OUT",146]]}
+];
+let selectedPack=null,payMethod="Instant";
+const grid=document.getElementById("products");
+DATA.forEach((p,i)=>{
+let d=document.createElement("div");d.className="card";
+d.innerHTML=`<div class="auto">Auto Delivery</div><div class="thumb">${p.icon}</div><p>${p.name}</p>`;
+d.onclick=()=>openProduct(i);grid.appendChild(d);
 });
-async function placeOrder(){
-if(selected===null)return $("orderMsg").innerText="আগে package বাছুন";
-if(!$("uid").value)return $("orderMsg").innerText="UID দিন";
-let p=products[selected];
-if(myBalance<p.price)return $("orderMsg").innerText="Balance কম আছে, আগে balance যোগ করুন";
-await db.collection("orders").add({uid:me.uid,email:me.email,package:p.name,price:p.price,
-gameUid:$("uid").value,playerName:$("playerName").value,status:"Pending",createdAt:Date.now()});
-$("orderMsg").innerText="✅ Order হইছে! Admin check কইরা দিয়া দিবো।";
+function openProduct(i){
+selectedPack=null;
+document.getElementById("home").style.display="none";
+document.getElementById("productPage").style.display="block";
+document.getElementById("pTitle").innerText=DATA[i].name;
+const box=document.getElementById("packs");box.innerHTML="";
+DATA[i].packs.forEach(p=>{
+let b=document.createElement("button");b.className="pack";
+if(p[0].includes("STOCK OUT"))b.classList.add("out");
+b.innerHTML=`<b>${p[0]}</b><span>${p[1]} TK</span>`;
+b.onclick=()=>{if(p[0].includes("STOCK OUT"))return alert("এইটা Stock Out");
+document.querySelectorAll(".pack").forEach(x=>x.classList.remove("sel"));
+b.classList.add("sel");selectedPack=p;};
+box.appendChild(b);
+});
+window.scrollTo(0,0);
 }
-async function deposit(){
-if(!$("depAmount").value||!$("trx").value)return $("depMsg").innerText="টাকার পরিমাণ আর TrxID দিন";
-await db.collection("deposits").add({uid:me.uid,email:me.email,method:$("payMethod").value,
-amount:Number($("depAmount").value),trx:$("trx").value,sender:$("sender").value,
-status:"Pending",createdAt:Date.now()});
-$("depMsg").innerText="✅ জমা হইছে! Admin check কইরা balance যোগ কইরা দিবো।";
+function goHome(){document.getElementById("productPage").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0)}
+function selectPay(x){payMethod=x;document.getElementById("walletPay").classList.toggle("sel",x=="Wallet");document.getElementById("instantPay").classList.toggle("sel",x=="Instant")}
+function buyNow(){
+if(!selectedPack)return alert("আগে একটা pack বাছাই করো");
+if(!document.getElementById("uid").value.trim())return alert("আগে UID দাও");
+showLogin();
 }
-function loadAdmin(){
-db.collection("deposits").onSnapshot(s=>{
-$("admDeposits").innerHTML=s.docs.map(x=>{let d=x.data();
-return `<p>${d.email}<br>${d.method} ${d.amount} টাকা, TrxID: ${d.trx}, From: ${d.sender}<br>Status: <b>${d.status}</b>
-${d.status=="Pending"?`<button class="green" onclick="approveDep('${x.id}','${d.uid}',${d.amount})">Approve, Balance যোগ করুন</button>`:""}</p><hr>`;}).join("")||"নাই";});
-db.collection("orders").onSnapshot(s=>{
-$("admOrders").innerHTML=s.docs.map(x=>{let o=x.data();
-return `<p>${o.email}<br>${o.package} - ${o.price} টাকা<br>UID: ${o.gameUid} ${o.playerName||""}<br>Status: <b>${o.status}</b>
-${o.status=="Pending"?`<button class="green" onclick="doneOrder('${x.id}','${o.uid}',${o.price})">Done, Balance কাটুন</button>`:""}</p><hr>`;}).join("")||"নাই";});
-}
-async function approveDep(id,uid,amount){
-let ref=db.collection("users").doc(uid),d=await ref.get();
-await ref.update({balance:(d.data().balance||0)+amount});
-await db.collection("deposits").doc(id).update({status:"Approved"});
-alert("Balance যোগ হইছে");
-}
-async function doneOrder(id,uid,price){
-let ref=db.collection("users").doc(uid),d=await ref.get();
-await ref.update({balance:(d.data().balance||0)-price});
-await db.collection("orders").doc(id).update({status:"Done"});
-alert("Order done, balance কাটা হইছে");
-}
-async function savePrices(){
-products=products.map((p,i)=>({name:p.name,price:Number($("pr"+i).value)}));
-await db.collection("products").doc("prices").set({items:products});
-showPkgs();alert("দাম save হইছে");
-}
-</script></body></html>
+function needLogin(){showLogin()}
+function showLogin(){document.getElementById("loginModal").style.display="flex"}
+function hideLogin(){document.getElementById("loginModal").style.display="none"}
+</script>
+</body>
+</html>
